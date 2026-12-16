@@ -1034,3 +1034,7 @@ header {
     .wiz-botoes { justify-content: stretch; }
     .wiz-botoes button { flex: 1; }
 }
+/* ===== Aviso de endereço antes de ir para a Amazon ===== */
+.endereco-modal { text-align: center; padding: 40px 30px; }
+.endereco-box { background: #fff; border: 1px dashed var(--primary-color); border-radius: 8px; padding: 16px; margin: 0 0 14px; font-family: var(--font-text); font-size: 1rem; line-height: 1.6; color: var(--text-dark); }
+.endereco-box strong { color: var(--primary-color); }
