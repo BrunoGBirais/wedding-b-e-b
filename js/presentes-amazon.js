@@ -73,7 +73,7 @@ function renderPresentesAmazon() {
             linkAmazon.href = p.link_amazon;
             linkAmazon.target = "_blank";
             linkAmazon.rel = "noopener noreferrer";
-            linkAmazon.textContent = "Comprar na Amazon";
+            linkAmazon.textContent = `Comprar na ${nomeDaLoja(p.link_amazon) || "loja"}`;
 
             acoes.appendChild(linkAmazon);
 

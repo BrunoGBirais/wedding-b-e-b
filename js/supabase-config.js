@@ -26,6 +26,16 @@ function escapeHtml(texto) {
     }[c]));
 }
 
+// Nome da loja a partir do link do presente (a lista aceita Amazon e Camicado).
+function nomeDaLoja(url) {
+    try {
+        const host = new URL(url).hostname;
+        if (/(^|\.)amazon\.com\.br$/.test(host)) return "Amazon";
+        if (/(^|\.)camicado\.com\.br$/.test(host)) return "Camicado";
+    } catch {}
+    return null;
+}
+
 function formatarPreco(valor) {
     return valor != null
         ? "Aprox. R$ " + Number(valor).toLocaleString("pt-BR", { minimumFractionDigits: 2 })

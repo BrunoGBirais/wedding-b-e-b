@@ -1,4 +1,4 @@
-// Antes de abrir qualquer link da Amazon no site, mostra o endereço de entrega dos noivos.
+// Antes de abrir qualquer link de loja (Amazon ou Camicado) no site, mostra o endereço de entrega dos noivos.
 // Funciona para todos os links (cards da lista, wizard de presença, lista completa),
 // inclusive os criados dinamicamente, porque intercepta o clique no documento inteiro.
 
@@ -26,7 +26,7 @@ function criarModalEndereco() {
             <button class="close-modal" type="button" aria-label="Fechar">×</button>
             <div style="font-size: 2.2rem; margin-bottom: 8px;">📦</div>
             <h3 id="endereco-titulo" class="reserva-titulo">Endereço para entrega</h3>
-            <p class="reserva-texto">Ao finalizar a compra na Amazon, use este endereço para o presente chegar até nós:</p>
+            <p class="reserva-texto">Ao finalizar a compra na <span class="endereco-loja"></span>, use este endereço para o presente chegar até nós:</p>
             <div class="endereco-box">
                 <strong>${e.linha1}</strong><br>
                 ${e.linha2}<br>
@@ -36,7 +36,7 @@ function criarModalEndereco() {
             <button type="button" class="btn-reserva-secundario endereco-copiar">Copiar endereço</button>
             <div class="reserva-botoes" style="margin-top: 20px;">
                 <button type="button" class="btn-reserva-secundario endereco-cancelar">Voltar</button>
-                <button type="button" class="btn-reserva-primario endereco-continuar">Continuar para a Amazon ↗</button>
+                <button type="button" class="btn-reserva-primario endereco-continuar">Continuar para a <span class="endereco-loja"></span> ↗</button>
             </div>
         </div>
     `;
@@ -65,6 +65,7 @@ function abrirModalEndereco(url) {
     linkAmazonPendente = url;
     const overlay = document.getElementById("popup-endereco-amazon") || criarModalEndereco();
     overlay.querySelector(".endereco-copiar").textContent = "Copiar endereço";
+    overlay.querySelectorAll(".endereco-loja").forEach(el => { el.textContent = nomeDaLoja(url); });
     overlay.style.display = "flex";
     overlay.querySelector(".endereco-continuar").focus();
 }
@@ -78,9 +79,7 @@ function fecharModalEndereco() {
 document.addEventListener("click", ev => {
     const link = ev.target.closest("a[href]");
     if (!link) return;
-    let host;
-    try { host = new URL(link.href).hostname; } catch { return; }
-    if (!/(^|\.)amazon\.com\.br$/.test(host)) return;
+    if (!nomeDaLoja(link.href)) return;
 
     ev.preventDefault();
     abrirModalEndereco(link.href);

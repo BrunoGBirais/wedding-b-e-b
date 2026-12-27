@@ -159,14 +159,15 @@ function renderPasso2() {
 
 function renderDetalhePresente(p) {
     if (p.tipo === "amazon") {
+        const loja = nomeDaLoja(p.link_amazon) || "loja";
         return `
             <div class="wiz-detalhe">
                 <p><strong>Presente selecionado:</strong> ${escapeHtml(p.nome)}</p>
-                <a class="btn-amazon" href="${escapeHtml(p.link_amazon)}" target="_blank" rel="noopener noreferrer">Comprar na Amazon ↗</a>
-                <p class="wiz-ajuda">Clique acima para abrir o item na Amazon e finalizar sua compra por lá.</p>
+                <a class="btn-amazon" href="${escapeHtml(p.link_amazon)}" target="_blank" rel="noopener noreferrer">Comprar na ${loja} ↗</a>
+                <p class="wiz-ajuda">Clique acima para abrir o item na ${loja} e finalizar sua compra por lá.</p>
                 <label class="wiz-consentimento" style="margin-top: 10px; background: #f4f7f4; padding: 10px 12px; border-radius: 6px; border: 1px solid #c9d6cb;">
                     <input type="checkbox" id="wiz-presente-pago" ${wiz.presentePago ? "checked" : ""} onchange="wizTogglePresentePago(this.checked)">
-                    <span><strong>Já realizei a compra na Amazon</strong> deste presente ✓</span>
+                    <span><strong>Já realizei a compra na ${loja}</strong> deste presente ✓</span>
                 </label>
                 <button type="button" class="wiz-link" onclick="wizLimparPresente()">Remover seleção</button>
             </div>
@@ -219,9 +220,9 @@ function renderPasso3() {
     } else if (wiz.presente?.tipo === "pix" && !wiz.presentePago) {
         presente = `${escapeHtml(wiz.presente.nome)} <span class="wiz-tag" style="background:#888;">PIX pendente</span>`;
     } else if (wiz.presente?.tipo === "amazon" && wiz.presentePago) {
-        presente = `${escapeHtml(wiz.presente.nome)} (${formatarPrecoWizard(wiz.presente.preco)}) <span class="wiz-tag">Compra Amazon confirmada ✓</span>`;
+        presente = `${escapeHtml(wiz.presente.nome)} (${formatarPrecoWizard(wiz.presente.preco)}) <span class="wiz-tag">Compra ${nomeDaLoja(wiz.presente.link_amazon) || ""} confirmada ✓</span>`;
     } else if (wiz.presente?.tipo === "amazon" && !wiz.presentePago) {
-        presente = `${escapeHtml(wiz.presente.nome)} <span class="wiz-tag" style="background:#888;">Compra Amazon pendente</span>`;
+        presente = `${escapeHtml(wiz.presente.nome)} <span class="wiz-tag" style="background:#888;">Compra ${nomeDaLoja(wiz.presente.link_amazon) || ""} pendente</span>`;
     }
 
     return `
@@ -246,8 +247,8 @@ function renderSucesso() {
             : `<p class="wiz-ajuda">Caso ainda queira enviar o PIX${textoValor}, a chave é:</p><div class="pix-key">${CHAVE_PIX_NOIVA}</div>`;
     } else if (wiz.presente?.tipo === "amazon") {
         lembretePresente = wiz.presentePago
-            ? `<p class="wiz-ajuda">Registramos o seu presente da Amazon (<strong>${escapeHtml(wiz.presente.nome)}</strong>). Muito obrigado pelo carinho! 💚</p>`
-            : `<p class="wiz-ajuda">Caso ainda não tenha finalizado a compra na Amazon, acesse o link: <a href="${escapeHtml(wiz.presente.link_amazon)}" target="_blank" rel="noopener noreferrer">${escapeHtml(wiz.presente.nome)}</a>.</p>`;
+            ? `<p class="wiz-ajuda">Registramos o seu presente da ${nomeDaLoja(wiz.presente.link_amazon) || "loja"} (<strong>${escapeHtml(wiz.presente.nome)}</strong>). Muito obrigado pelo carinho! 💚</p>`
+            : `<p class="wiz-ajuda">Caso ainda não tenha finalizado a compra na ${nomeDaLoja(wiz.presente.link_amazon) || "loja"}, acesse o link: <a href="${escapeHtml(wiz.presente.link_amazon)}" target="_blank" rel="noopener noreferrer">${escapeHtml(wiz.presente.nome)}</a>.</p>`;
     }
 
     return `
